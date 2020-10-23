@@ -13,7 +13,7 @@ Unreliable payloads are identified by a `0x00` opcode, while reliable payloads a
 |Name|Type|Description
 |--|--|--|
 |Length|`uint16`|The length of the data in this payload, except for the following payload identifier.|
-|Payload ID|`uint8`|The identifier for this payload. Documentation for each payload ID is [described below](#Payload_Ids).|
+|Payload ID|`uint8`|The identifier for this payload. Documentation for each payload ID is [described below](#payload-ids).|
 |Data|`...`|The data for the payload.|
 
 #### Reliable
@@ -21,7 +21,7 @@ Unreliable payloads are identified by a `0x00` opcode, while reliable payloads a
 |--|--|--|
 |Nonce|`uint16`|The acknowledgement identifier for the payload, the integer is in **Big Endian**.
 |Length|`uint16`|The length of the data in this payload, except for the following payload identifier.|
-|Payload ID|`uint8`|The identifier for this payload. Documentation for each payload ID is [described below](#Payload_Ids).|
+|Payload ID|`uint8`|The identifier for this payload. Documentation for each payload ID is [described below](#payload-ids).|
 |Data|`...`|The data for the payload.|
 
 #### Example parsing code
