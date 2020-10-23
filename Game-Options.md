@@ -1,7 +1,7 @@
 
 A Game Options structure contains specific details about settings for a game being hosted. The structure has a constant length, although has changed over versions of the game.
 
-#### Base game options
+### Base game options
 |Name|Type|Description|
 |--|--|--|
 |Length|[`packed integer`](Packed)|The length of the following structure, not including this.|
