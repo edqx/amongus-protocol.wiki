@@ -1,6 +1,8 @@
 ## Among Us protocol wiki
 In this wiki, I will attempt to describe as easy to understand as possible, while retaining the details, the Among Us protocol, so you can make your own implementation, or just to understand what's happening behind the scenes.
 
+I will attempt to keep the documentation as consistent and as simple as possible, although as the wiki gets rather large, this can be quite cumbersome and not always possible, if you have any issues with the wiki, please file an issue for this repository.
+
 Among Us uses [this fork](https://github.com/willardf/Hazel-Networking/) of [Hazel](https://github.com/DarkRiftNetworking/Hazel-Networking), so look there for more detailed descriptions and usage.
 
 If you wish you try yourself at reverse-engineering the game, I suggest the following programs for packet capturing, disassembly or dumping game data.
@@ -14,7 +16,7 @@ Most of the information in this wiki I have compiled from other sources, and som
 * [Impostor Discord server](https://discord.gg/7WB2zPv)
 
 ----
-For the most part, the protocol uses standard types and integers and floats are usually in Little Endian. Strings are prefixed by the length of the string, typically as a uint8. This applies to all packets unless noted otherwise.
+For the most part, the protocol uses standard types and integers and floats are usually in Little Endian. Strings are prefixed by the length of the string, typically as a `uint8`. This applies to all packets unless noted otherwise.
 
 Every Hazel message follows a specific format, the most basic of which is the first byte, which represents the opcode of the message. Most messages will be sent either using the Unreliable or Reliable opcode, in the form of a [Payload](Payload), however other messages are considered Special, and usually follow less strict structures and affect the connection rather than the client or game. The actual data for the packet is passed after the first byte.
 
