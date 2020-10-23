@@ -14,7 +14,7 @@ Most of the information in this wiki I have compiled from other sources, and som
 * [Impostor Discord server](https://discord.gg/7WB2zPv)
 
 ----
-Every Hazel message follows a specific format, the most basic of which is the first byte, which represents the opcode of the message. Most messages will be sent either using the Unreliable or Reliable opcode, in the form of a [Payload](Payload), however other messages are considered Special, and usually follow less strict structures and affect the connection rather than the client or game.
+Every Hazel message follows a specific format, the most basic of which is the first byte, which represents the opcode of the message. Most messages will be sent either using the Unreliable or Reliable opcode, in the form of a [Payload](Payload), however other messages are considered Special, and usually follow less strict structures and affect the connection rather than the client or game. The actual data for the packet is passed after the first byte.
 
 |Packet Opcode|Description|
 |--|--|
