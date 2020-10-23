@@ -3,7 +3,7 @@ Packed integers are a special data type used to represent integers with widely v
 
 The first bit of each byte represents whether or not the reader should read the next byte. The rest of the bits act as a 7 bit integer unsigned or a 6 bit integer signed. The maximum values that can be represented for the first byte of a signed packed integer is `64`.
 
-#### Example of reading an unsigned packed integer
+### Example of reading an unsigned packed integer
 An unsigned packed integer in memory may look like the following:
 `fb ff 0d`
 
@@ -18,7 +18,7 @@ This byte is equal to `13`, this time the first bit is telling us to stop and to
 
 Note how using normal integers, any value from `0` to `4,294,967,295` would take up 4 bytes in a `uint32` type, while using packed integers, it would only take as much as absolutely needed.
 
-#### Example code
+### Example code
 ```js
 function readPacked(buffer) {
 	let output = 0;
