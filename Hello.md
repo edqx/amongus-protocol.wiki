@@ -10,6 +10,7 @@ A Hello packet is sent by the client to first identify itself with the server. I
 
 ### Example parsing code
 ```js
+const opcode = reader.byte();
 const nonce = reader.uint16BE();
 const hazelver = reader.byte();
 const clientver = reader.int32LE();
@@ -18,6 +19,7 @@ const username = reader.string();
 
 ### Example compose code
 ```js
+writer.byte(0x08);
 writer.uint16BE(nonce);
 writer.byte(0x00);
 writer.int32BE(0x46d20203);
