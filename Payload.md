@@ -3,7 +3,7 @@ Payloads are packets that contain specific client or game information, either tr
 Reliable payloads require the client or server to acknowledge that the packet has been received. The sender will continue to send the packet until an acknowledgement has been received.
 Unreliable payloads, however, don't require an acknowledgement, and are typically used for common and high-rate packets such as movement packets, where individual packets are not absolutely necessary, and the client is OK with missing out on one or two.
 
-Reliable and unreliable payloads both follow a very similar structure, except that reliable payloads also carry a [nonce](https://en.wikipedia.org/wiki/Cryptographic_nonce) with them, used as an identification for the payload that the client must send back as an [acknowledgement](Acknowledgement) packet for confirmation.
+Reliable and unreliable payloads both follow a very similar structure, except that reliable payloads also carry a [nonce](https://en.wikipedia.org/wiki/Cryptographic_nonce) with them, used as an identification for the payload that the client must send back as an [acknowledge](Acknowledge) packet for confirmation.
 
 Either the client or the server can send payload packets, although the structure of the payload may depend on where the payload is bound.
 
