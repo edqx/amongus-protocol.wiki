@@ -20,6 +20,22 @@ The protocol connects through the [User Datagram Protocol](https://en.wikipedia.
 
 For the most part, the protocol uses standard types and integers and floats are usually in Little Endian. Strings are prefixed by the length of the string, typically as a `uint8`. This applies to all packets unless noted otherwise.
 
+Types and structures are detailed below.
+|Name|Size|Description|
+|`byte`|`1 byte`|A single byte, used for enums and bitfields.|
+|`uint8`|`1 byte`|An unsigned 8-bit integer, used for enums.|
+|`int8`|`1 byte`|A signed 8-bit integer.|
+|`uint16`|`2 bytes`|An unsigned 16-bit integer, used for buffer lengths.|
+|`int16`|`2 bytes`|A signed 16-bit integer.|
+|`uint32`|`4 bytes`|An unsigned 32-bit integer, used for IDs.|
+|`int32`|`4 bytes`|A signed 32-bit integer.|
+|`float16`|`4 bytes`|A half-precision floating point number, used for velocity and other low-precision values.|
+|`float`|`4 bytes`|A floating point number.|
+|`string`|`N/A`|A string prefixed by it's length, usually as a `uint8`|
+|[`packed int`](Packed)|`N/A`|A [packed](Packed) integer used for storing integers of variable size.|
+|[`Game code`](Game%20Code)|`4 bytes`|A [Game Codes](Game%20Code) used to identify games unique to each region.|
+|[`Game options`](Game%20Options)|`N/A`|[Game options](Game%20Options) for hosting or syncing settings for games.|
+
 Every Hazel message follows a specific format, the most basic of which is the first byte, which represents the opcode of the message. Most messages will be sent either using the Unreliable or Reliable opcode, in the form of a [Payload](Payload), however other messages are considered Special, and usually follow less strict structures and affect the connection rather than the client or game. The actual data for the packet is passed after the first byte.
 
 |Packet Opcode|Description|
