@@ -2,6 +2,7 @@ Acknowledge packets are sent after a reliable packet is received, i.e. a packet 
 The client or server must send the acknowledgement packet with the same nonce as the reliable packet being acknowledged.
 
 |Name|Type|Description|
+|--|--|--|
 |Nonce|`uint16`|The acknowledgement identifier for the payload, the integer is in **Big Endian**.|
 |0xFF|`byte`|Always `0xFF`|
 
