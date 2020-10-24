@@ -27,19 +27,19 @@ if (reader.size > 1) {
 
 ### Example compose code
 ```js
-const disconnect = new BufferWriter;
-
 if (reason) {
+    const disconnect = new BufferWriter;
+
     disconnect.uint8(reason);
     if (reason === DisconnectReason.Custom && message) {
         disconnect.string(message);
     }
-}
 
-writer.uint8(0x01);
-writer.uint16LE(disconnect.size);
-writer.uint8(0x00);
-writer.write(disconnect);
+    writer.uint8(0x01);
+    writer.uint16LE(disconnect.size);
+    writer.uint8(0x00);
+    writer.write(disconnect);
+}
 ```
 
 ### Example packet
