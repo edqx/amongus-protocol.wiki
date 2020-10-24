@@ -15,6 +15,7 @@ A disconnect packet can just be a single byte, although more commonly when sent 
 ### Example parsing code
 ```js
 const opcode = reader.uint8();
+
 if (opcode === Opcode.Disconnect) {
     if (reader.size > 1) {
         reader.jump(0x01);
