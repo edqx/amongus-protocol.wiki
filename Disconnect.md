@@ -6,11 +6,11 @@ A disconnect packet can just be a single byte, although more commonly when sent 
 
 |Name|Type|Description|
 |--|--|--|
-|unknown1|`byte`|I've only seen this as `0x01`|
-|length?|`uint16`|The length of the packet starting at the disconnect reason, or the 6th byte.|
-|unknown2|`byte`|I've seen this as `0x00` and `0x01`|
-|disconnect reason?|`uint8`|The reason for the disconnect, as described in the [`Disconnect Reasons`](Enums#disconnect-reasons) enum.|
-|message?|`string`|A custom message attached to the message if the disconnect reason is `Custom` (`0x08`)|
+|Unkown|`unknown`|I've only seen this as `0x01`|
+|Length?|`uint16`|The length of the packet starting at the disconnect reason, or the 6th byte.|
+|Unknown|`unkown`|I've seen this as `0x00` and `0x01`|
+|Reason?|`uint8`|The reason for the disconnect, as described in the [`Disconnect Reasons`](Enums#disconnect-reasons) enum.|
+|Message?|`string`|A custom message attached to the message if the disconnect reason is `Custom` (`0x08`)|
 
 ### Example parsing code
 ```js
