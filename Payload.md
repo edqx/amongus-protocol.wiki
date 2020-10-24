@@ -70,7 +70,7 @@ case PayloadID.HostGame:
 #### Example compose code
 ```js
 case PayloadID.HostGame:
-    composeGameOptions(payload, options);
+    composeGameOptions(payload, packet.options);
     break;
 ```
 
