@@ -16,6 +16,8 @@ Most of the information in this wiki I have compiled from other sources, and som
 * [Impostor Discord server](https://discord.gg/7WB2zPv)
 
 ----
+The protocol connects through the [User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) to any of the game's [Master servers](Master%20Servers).
+
 For the most part, the protocol uses standard types and integers and floats are usually in Little Endian. Strings are prefixed by the length of the string, typically as a `uint8`. This applies to all packets unless noted otherwise.
 
 Every Hazel message follows a specific format, the most basic of which is the first byte, which represents the opcode of the message. Most messages will be sent either using the Unreliable or Reliable opcode, in the form of a [Payload](Payload), however other messages are considered Special, and usually follow less strict structures and affect the connection rather than the client or game. The actual data for the packet is passed after the first byte.
