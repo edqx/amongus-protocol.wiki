@@ -4,7 +4,7 @@ A Hello packet is sent by the client to first identify itself with the server. I
 |--|--|--|
 |Nonce|`uint16`|The acknowledgement identifier for the payload, the integer is in **Big Endian**.|
 |Hazel Version|`uint8`|The version of hazel being used, always `0x00`|
-|Client Version|`int32`|The version of the client being used, e.g. `0x46d20203`, the integer is in **Big Endian**|
+|Client Version|`int32`|The version of the client being used, e.g. `0x46d20203`.|
 |Username|`string`|The username of the client to be identified by.|
 
 
