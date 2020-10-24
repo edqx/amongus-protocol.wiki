@@ -4,7 +4,7 @@ A Game Options structure contains specific details about settings for a game bei
 ### Base game options
 |Name|Type|Description|
 |--|--|--|
-|Length|[`packed integer`](Packed)|The length of the following structure, not including this.|
+|Length|[`packed int`](Packed)|The length of the following structure, not including this.|
 |Version|`byte`|The version of the game options, changes have been made over the last versions as [detailed below](#specific-versions).|
 |Max players|`uint8`|The maximum number of players allowed in this game. The server rejects any host game requests if this value is below `0` or over `10`.|
 |Language|`uint32`|The language of the game, as described in the [`language`](Enums#language) enum.|
