@@ -78,6 +78,12 @@ case PayloadID.HostGame:
     break;
 ```
 
+#### Example compose code
+```js
+reader.uint8(0x08);
+reader.int32LE(code);
+```
+
 #### Example packet
 ```
 0000   01 00 01 04 00 00 df 41 00 80                     .......A..
@@ -99,6 +105,13 @@ case PayloadID.JoinGame:
     break;
 ```
 
+#### Example compose code
+```js
+reader.uint8(0x08);
+reader.int32LE(code);
+reader.byte(maps);
+```
+
 #### Example packet
 ```
 0000   01 00 03 05 00 01 41 89 0f 80 07                  ......A....
@@ -106,12 +119,14 @@ case PayloadID.JoinGame:
 
 ### Server -> Client
 Used to indicate that a new player has joined a game, or that an error occurred while the client was attempting to join a game. I don't know how to identify the two properly, but if the packet length is 18 then it likely means someone new has joined the game.
+
 #### Player joined
 |Name|Type|Description|
 |--|--|--|
 |Code|[`Game Code`](Game%20Code)|The code for the game.|
 |Client ID|`int32`|The client id of the player that joined the game.|
 |Host ID|`int32`|The client id of the host that joined the game.|
+
 #### Error occured
 |Name|Type|Description|
 |--|--|--|
