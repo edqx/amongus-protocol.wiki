@@ -27,6 +27,7 @@ if (opcode === Opcode.Acknowledge) {
 ```js
 writer.uint8(0x0a);
 writer.uint16BE(nonce);
+writer.byte(0xFF);
 ```
 
 ### Example packet
