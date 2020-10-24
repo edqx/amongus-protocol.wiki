@@ -14,13 +14,16 @@ A disconnect packet can just be a single byte, although more commonly when sent 
 
 ### Example parsing code
 ```js
-if (reader.size > 1) {
-    reader.jump(0x01);
-    const length = reader.uint16LE();
-    reader.jump(0x01);
-    const reason = reader.uint8();
-    if (reason === DisconnectReason.Custom) {
-        const message = reader.string();
+const opcode = reader.uint8();
+if (opcode === Opcode.Disconnect) {
+    if (reader.size > 1) {
+        reader.jump(0x01);
+        const length = reader.uint16LE();
+        reader.jump(0x01);
+        const reason = reader.uint8();
+        if (reason === DisconnectReason.Custom) {
+            const message = reader.string();
+        }
     }
 }
 ```
