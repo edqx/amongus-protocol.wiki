@@ -5,6 +5,14 @@ The client or server must send the acknowledgement packet with the same nonce as
 |Nonce|`uint16`|The acknowledgement identifier for the payload, the integer is in **Big Endian**.|
 |0xFF|`byte`|Always `0xFF`|
 
+### Example
+```js
+// On reliable packet
+if (packet.reliable) {
+    acknowledgePacket(packet.nonce);
+}
+```
+
 ### Example parsing code
 ```js
 const opcode = reader.uint8();
