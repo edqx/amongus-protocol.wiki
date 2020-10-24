@@ -23,6 +23,7 @@ For the most part, the protocol uses standard types and integers and floats are 
 Types and structures are detailed below.
 |Name|Size|Description|
 |--|--|--|
+|`unknown`|`N/A`|Unknown bytes of X length, usually for values that don't seem to have an effect on the game.|
 |`byte`|`1 byte`|A single byte, used for enums and bitfields.|
 |`uint8`|`1 byte`|An unsigned 8-bit integer, used for enums.|
 |`int8`|`1 byte`|A signed 8-bit integer.|
