@@ -9,14 +9,14 @@ Either the client or the server can send payload packets, although the structure
 
 Unreliable payloads are identified by a `0x00` opcode, while reliable payloads are identified by a `0x01`.
 
-#### Unreliable
+## Unreliable
 |Name|Type|Description
 |--|--|--|
 |Length|`uint16`|The length of the data in this payload, except for the following payload identifier.|
 |Payload ID|`uint8`|The identifier for this payload. Documentation for each payload ID is [described below](#payload-ids).|
 |Data|`...`|The data for the payload.|
 
-#### Reliable
+## Reliable
 |Name|Type|Description
 |--|--|--|
 |Nonce|`uint16`|The acknowledgement identifier for the payload, the integer is in **Big Endian**.
@@ -36,8 +36,6 @@ switch (payloadID) {
 	
 }
 ```
-
-### Example packet
 
 # Payload IDs
 ## Host Game
