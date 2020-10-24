@@ -38,12 +38,25 @@ switch (payloadID) {
 ```
 
 # Payload IDs
-## Host Game
+## `0x00` Host Game
 ### Client -> Server
 Represents an intent to host a game. The server sends back the code of the created game if successful, or sends a Join Game Error payload if an error occurs.
 |Name|Type|Description|
 |--|--|--|
 |Options|[Game Options](Game%20Options)|The options for hosting the game, e.g. max number of players, number of imposters, etc..|
+
+#### Example parsing code
+```js
+case PayloadID.HostGame:
+    const options = parseGameOptions(reader);
+    break;
+```
+
+#### Example compose code
+```js
+reader.uint8(0x00);
+composeGameOptions(reader, options);
+```
 
 #### Example packet
 ```
@@ -56,7 +69,54 @@ Represents an intent to host a game. The server sends back the code of the creat
 ### Server -> Client
 |Name|Type|Description|
 |--|--|--|
-|Code|[Game Code](Game%20Code)|The code for the newly created game.|
+|Code|[`Game Code`](Game%20Code)|The code for the newly created game.|
+
+#### Example parsing code
+```js
+case PayloadID.HostGame:
+    const code = reader.int32LE();
+    break;
+```
+
+#### Example packet
+```
+0000   01 00 01 04 00 00 df 41 00 80                     .......A..
+```
+
+## `0x01` Join Game
+### Client -> Server
+Represents an intent to join a game. The server will send back a [Joined Game](#joined-game) payload if successful, or will send back the Join Game payload with an error in the format of a [Disconnect](Disconnect) packet.
+|Name|Type|Description|
+|--|--|--|
+|Code|[`Game Code`](Game%20Code)|The code that the client wishes the join.|
+|Map Ownership|[`Map Bitfield`](Enums#map-bitfield)|The maps that the client owns, set this to `0x07` for access to all maps.|
+
+#### Example parsing code
+```js
+case PayloadID.JoinGame:
+    const code = reader.int32LE();
+    const mapOwnership = reader.byte();
+    break;
+```
+
+#### Example packet
+```
+0000   01 00 03 05 00 01 41 89 0f 80 07                  ......A....
+```
+
+### Server -> Client
+Used to indicate that a new player has joined a game, or that an error occurred while the client was attempting to join a game. I don't know how to identify the two properly, but if the packet length is 18 then it likely means someone new has joined the game.
+#### Player joined
+|Name|Type|Description|
+|--|--|--|
+|Code|[`Game Code`](Game%20Code)|The code for the game.|
+|Client ID|`int32`|The client id of the player that joined the game.|
+|Host ID|`int32`|The client id of the host that joined the game.|
+#### Error occured
+|Name|Type|Description|
+|--|--|--|
+|Reason?|`uint8`|The reason for the error, as described in the [Disconnect Reasons](Enums#disconnect-reasons) enum.|
+|Message?|`string`|A custom message attached to the message if the error reason is `Custom` (`0x08`)
 
 #### Example packet
 ```
