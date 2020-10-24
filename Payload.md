@@ -74,7 +74,7 @@ composeGameOptions(reader, options);
 #### Example parsing code
 ```js
 case PayloadID.HostGame:
-    const code = reader.int32LE();
+    const code = const code = Int2V2Code(reader.int32LE());
     break;
 ```
 
@@ -100,14 +100,14 @@ Represents an intent to join a game. The server will send back a [Joined Game](#
 #### Example parsing code
 ```js
 case PayloadID.JoinGame:
-    const code = reader.int32LE();
+    const code = Int2V2Code(reader.int32LE());
     const mapOwnership = reader.byte();
     break;
 ```
 
 #### Example compose code
 ```js
-reader.uint8(0x08);
+reader.uint8(0x01);
 reader.int32LE(code);
 reader.byte(maps);
 ```
@@ -124,8 +124,10 @@ Used to indicate that a new player has joined a game, or that an error occurred 
 |Name|Type|Description|
 |--|--|--|
 |Code|[`Game Code`](Game%20Code)|The code for the game.|
-|Client ID|`int32`|The client id of the player that joined the game.|
-|Host ID|`int32`|The client id of the host that joined the game.|
+|Client ID|`uint32`|The client id of the player that joined the game.|
+|Host ID|`uint32`|The client id of the host that joined the game.|
+
+#### Example packet
 
 #### Error occured
 |Name|Type|Description|
@@ -133,7 +135,42 @@ Used to indicate that a new player has joined a game, or that an error occurred 
 |Reason?|`uint8`|The reason for the error, as described in the [Disconnect Reasons](Enums#disconnect-reasons) enum.|
 |Message?|`string`|A custom message attached to the message if the error reason is `Custom` (`0x08`)
 
-#### Example packet
+#### Example parsing code
+```js
+case PayloadID.JoinGame:
+    if (reader.size === 18) {
+        const code = Int2V2Code(reader.int32LE());
+        const clientid = reader.uint32LE();
+        const hostid = reader.uint32LE();
+    } else {
+        const reason = reader.uint8();
+        if (reason === DisconnectReason.Custom) {
+            const message = reader.string();
+        }
+    }
+    break;
 ```
-0000   01 00 01 04 00 00 df 41 00 80                     .......A..
+
+#### Example compose code
+```js
+reader.uint8(0x01);
+if (error) {
+    reader.uint8(error.reason);
+    if (error.reason === DisconnectReason) {
+        reader.string(error.message);
+    }
+} else {
+    reader.int32LE(V2Code2Int(code));
+    reader.uint32LE(clientid);
+    reader.uint32LE(hostid);
+}
+```
+
+#### Example packets
+```
+0000   01 00 17 0c 00 01 c8 55 58 8c 85 15 01 00 30 15   .......UX.....0.
+0010   01 00                                             ..
+```
+```
+0000   01 00 01 04 00 01 03 00 00 00                     ..........
 ```
