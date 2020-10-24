@@ -26,15 +26,30 @@ Unreliable payloads are identified by a `0x00` opcode, while reliable payloads a
 
 ### Example parsing code
 ```js
-const opcode = reader.byte();
-const reliable = opcode === 0x01;
-const nonce = reliable ? reader.uint16BE() : null;
-const length = reader.uint16LE();
-const payloadID = reader.uint8();
+const opcode = reader.uint8();
 
-switch (payloadID) {
-	
+if (opcode === Opcode.Reliable || opcode === Opcode.Unreliable) {
+    const reliable = opcode === 0x01;
+    const nonce = reliable ? reader.uint16BE() : null;
+    const length = reader.uint16LE();
+    const payloadID = reader.uint8();
+    switch (payloadID) {
+    	// parse payload
+    }
 }
+```
+
+### Example compose code
+```js
+writer.uint8(packet.reliable);
+writer.int32LE(packet.code);
+const payload = new BufferWriter;
+switch (packet.payloadid) {
+    // compose payload
+}
+writer.uint32LE(payload.size);
+writer.uint8(packet.payloadid);
+writer.write(payload);
 ```
 
 # Payload IDs
@@ -54,8 +69,9 @@ case PayloadID.HostGame:
 
 #### Example compose code
 ```js
-reader.uint8(0x00);
-composeGameOptions(reader, options);
+case PayloadID.HostGame:
+    composeGameOptions(payload, options);
+    break;
 ```
 
 #### Example packet
@@ -74,14 +90,15 @@ composeGameOptions(reader, options);
 #### Example parsing code
 ```js
 case PayloadID.HostGame:
-    const code = const code = Int2V2Code(reader.int32LE());
+    const code = Int2V2Code(reader.int32LE());
     break;
 ```
 
 #### Example compose code
 ```js
-reader.uint8(0x08);
-reader.int32LE(code);
+case PayloadID.HostGame:
+    payload.int32LE(V2Code2Int(packet.code));
+    break;
 ```
 
 #### Example packet
@@ -107,9 +124,10 @@ case PayloadID.JoinGame:
 
 #### Example compose code
 ```js
-reader.uint8(0x01);
-reader.int32LE(code);
-reader.byte(maps);
+case PayloadID.JoinGame:
+    payload.int32LE(packet.code);
+    payload.byte(packet.maps);
+    break;
 ```
 
 #### Example packet
@@ -153,17 +171,18 @@ case PayloadID.JoinGame:
 
 #### Example compose code
 ```js
-reader.uint8(0x01);
-if (error) {
-    reader.uint8(error.reason);
-    if (error.reason === DisconnectReason) {
-        reader.string(error.message);
+case PayloadID.JoinGame:
+    if (packet.error) {
+        payload.uint8(error.reason);
+        if (error.reason === DisconnectReason.Custom) {
+            payload.string(error.message);
+        }
+    } else {
+        payload.int32LE(V2Code2Int(code));
+        payload.uint32LE(clientid);
+        payload.uint32LE(hostid);
     }
-} else {
-    reader.int32LE(V2Code2Int(code));
-    reader.uint32LE(clientid);
-    reader.uint32LE(hostid);
-}
+    break;
 ```
 
 #### Example packets
