@@ -1,4 +1,4 @@
-Only sent by the server to check if the connection to the client is still available and alive. Identified by the `0x0c` opcode, it is a reliable packet that is imperative for the client to acknowledege.
+Only sent by the server to check if the connection to the client is still available and alive. Identified by the `0x0c` opcode, it is a reliable packet that is imperative for the client to acknowledege. If the client repeatedly fails to acknowledge the packets, the server closes the connection with a Disconnect packet.
 
 |Name|Type|Description
 |--|--|--|
