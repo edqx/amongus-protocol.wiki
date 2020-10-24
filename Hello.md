@@ -23,3 +23,9 @@ writer.byte(0x00);
 writer.int32BE(0x46d20203);
 writer.string(username);
 ```
+
+### Example packet
+```
+0000   08 00 01 00 46 d2 02 03 08 77 65 61 6b 65 79 65   ....F....weakeye
+0010   73                                                s
+```
