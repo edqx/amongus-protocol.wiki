@@ -26,7 +26,8 @@ Unreliable payloads are identified by a `0x00` opcode, while reliable payloads a
 
 #### Example parsing code
 ```js
-const reliable = reader.byte();
+const opcode = reader.byte();
+const reliable = opcode === 0x01;
 const nonce = reliable ? reader.uint16BE() : null;
 const length = reader.uint16LE();
 const payloadID = reader.uint8();
