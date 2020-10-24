@@ -112,7 +112,7 @@ Represents an intent to join a game. The server will send back a [Joined Game](#
 |Name|Type|Description|
 |--|--|--|
 |Code|[`Game Code`](Game%20Code)|The code that the client wishes the join.|
-|Map Ownership|`bitfield`|The maps that the client owns, as described in the [`Map`](Enums#map-bitfield) bitfield. Set this to `0x07` for access to all maps.|
+|Map Ownership|`byte`|A bitfield of the maps that the client owns, as described in the [`Map`](Enums#map-bitfield) bitfield. Set this to `0x07` for access to all maps.|
 
 #### Example parsing code
 ```js
