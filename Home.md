@@ -1,5 +1,5 @@
 ## Among Us protocol wiki
-In this wiki, I will attempt to describe as easy to understand as possible, while retaining the details, the Among Us protocol, so you can make your own implementation, or just to understand what's happening behind the scenes.
+In this wiki, I will attempt to describe as easy to understand as possible, while retaining the details, the Among Us protocol, so you can make your own implementation, or just to understand what's happening behind the scenes. If this is your first time learning about the Among Us protocol, I suggest you read the pages carefully as it is full important details that can be easy to miss out.
 
 I will attempt to keep the documentation as consistent and as simple as possible, although as the wiki gets rather large, this can be quite cumbersome and not always possible, if you have any issues with the wiki, please file an issue for this repository.
 
@@ -18,7 +18,7 @@ Most of the information in this wiki I have compiled from other sources, and som
 ----
 The protocol connects through the [User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) to any of the game's [Master servers](Master%20Servers).
 
-For the most part, the protocol uses standard types and integers and floats are usually in Little Endian. Strings are prefixed by the length of the string, typically as a `uint8`. This applies to all packets unless noted otherwise.
+For the most part, the protocol uses standard types and integers and floats are usually in Little Endian. Strings are prefixed by the length of the string, typically as a [`packed int`](Packed). This applies to all packets unless noted otherwise.
 
 Types and structures are detailed below.
 |Name|Size|Description|
