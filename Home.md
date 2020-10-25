@@ -33,7 +33,7 @@ Types and structures are detailed below.
 |`int32`|`4 bytes`|A signed 32-bit integer.|
 |`float16`|`4 bytes`|A half-precision floating point number, used for velocity and other low-precision values.|
 |`float`|`4 bytes`|A floating point number.|
-|`string`|`N/A`|A string prefixed by it's length, usually as a `uint8`|
+|`string`|`N/A`|A string prefixed by it's length, usually as a [`packed int`](Packed)|
 |[`packed int`](Packed)|`N/A`|A [packed](Packed) integer used for storing integers of variable size.|
 |[`Game code`](Game%20Code)|`4 bytes`|A [Game Codes](Game%20Code) used to identify games unique to each region.|
 |[`Game options`](Game%20Options)|`N/A`|[Game options](Game%20Options) for hosting or syncing settings for games.|
