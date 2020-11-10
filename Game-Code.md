@@ -1,6 +1,5 @@
 Game codes are unique codes to identify games, they are sent as 32-bit signed integers. Due to rising popularly of the game, V2 codes were added to support more games and to make collisions less common.
-V1 codes are 4 characters long and V2 codes are 6 characters long and use standard ASCII encoding. 
-V2 codes use a special character map to map the characters to integer values.
+V1 codes are 4 characters long and use standard ASCII encoding. V2 codes are 6 characters long and use a special character map to map the characters to integer values.
 
 Each character in a V2 code is mapped to certain byte values.
 |Character|Value|
